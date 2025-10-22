@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>香港職業治療日心理測試 - 選最辛苦的動物</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #a8d8ff, #90ee90);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            text-align: center;
+            min-height: 100vh;
+            transition: background 0.3s ease;
+        }
+        body.dark {
+            background: linear-gradient(to bottom, #1a3a52, #2d5016);
+            color: #e0e0e0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        body.dark .container {
+            background: #2a2a2a;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        h1, h2, h3, h4 {
+            color: #4CAF50;
+        }
+        body.dark h1,
+        body.dark h2,
+        body.dark h3,
+        body.dark h4 {
+            color: #66BB6A;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+            transition: background-color 0.3s ease;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        button:hover:enabled {
+            background-color: #45a049;
+        }
+        .option {
+            background-color: #f0f0f0;
+            color: #333;
+            border: 1px solid #ccc;
+            padding: 8px 12px;
+            margin: 3px;
+            display: inline-block;
+        }
+        body.dark .option {
+            background-color: #3a3a3a;
+            color: #e0e0e0;
+            border: 1px solid #555;
+        }
+        .option.active {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        .section {
+            display: none;
+        }
+        .section.active {
+            display: block;
+        }
+        .question {
+            margin: 20px 0;
+            text-align: left;
+            padding: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        body.dark .question {
+            background: #3a3a3a;
+        }
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        #result-image-container {
+            margin: 20px 0;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #result-image {
+            max-width: 100%;
+            width: 300px;
+            height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+        .disclaimer {
+            font-size: 12px;
+            color: #666;
+            margin: 20px 0;
+            text-align: left;
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        body.dark .disclaimer {
+            background: #3a3a3a;
+            color: #aaa;
+        }
+        ul {
+            text-align: left;
+            margin: 0 auto;
+            max-width: 600px;
+            padding-left: 20px;
+        }
+        li {
+            margin: 8px 0;
+            font-size: 14px;
+        }
+        .result-description {
+            text-align: left;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .conclusion {
+            background: #e8f5e8;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-style: italic;
+        }
+        body.dark .conclusion {
+            background: #2d5016;
+        }
+        /* Custom Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        body.dark .modal-content {
+            background-color: #2a2a2a;
+            color: #e0e0e0;
+        }
+        .modal-content p {
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .modal-content button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .modal-content button:hover {
+            background-color: #45a049;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 1.5em;
+            }
+            .option {
+                display: block;
+                width: 100%;
+                margin: 8px 0;
+                padding: 15px;
+                font-size: 16px;
+                min-height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="cover" class="section active">
+            <h1>香港職業治療日心理測試「選最辛苦的動物」測最近壓力指數！</h1>
+            <p>1分鐘找出主因，並了解職業治療師如何幫助減壓</p>
+            <p>青少年減壓行活動</p>
+            <p>在香港這個高壓城市，作為青少年的你，可能正經歷學業重擔、朋輩壓力或未來不確定感，導致焦慮、失眠或情緒低落？別擔心！職業治療師透過日常活動幫助你改善身心健康，學習壓力管理技巧。只需1分鐘，就能找出你的壓力來源，並獲得職業治療師的建議減壓方法。讓我們一起玩測驗，減壓從今天開始！</p>
+            <div class="disclaimer">
+                <h2>免責聲明</h2>
+                <p>重要提醒：</p>
+                <p>本心理測驗「選最辛苦的動物」僅供教育、娛樂及自我認識之用途，不能取代專業醫療診斷、心理治療或職業治療服務。測驗結果僅為一般性建議，並非針對個人具體情況的專業評估。</p>
+                <p>使用限制：</p>
+                <p>本測驗並非臨床診斷工具，不應用於診斷任何心理健康狀況、精神疾病或醫療問題。測驗結果不構成專業醫療建議，亦不能確定個人是否需要專業治療或介入服務。</p>
+                <p>專業建議：</p>
+                <p>如果您正經歷持續的情緒困擾、嚴重壓力、焦慮、抑鬱或其他心理健康問題，強烈建議您尋求合資格的醫療專業人員、臨床心理學家、註冊職業治療師或其他相關專業人士的協助。</p>
+                <p>個人責任：</p>
+                <p>參與者需自行承擔使用測驗結果的責任。主辦方、香港職業治療師協會（HKOTA）及相關職業治療師不對因使用本測驗而產生的任何直接或間接後果承擔責任。</p>
+                <p>年齡限制：</p>
+                <p>建議18歲以下人士在家長或監護人陪同或同意下參與此測驗。</p>
+                <p>保密聲明：</p>
+                <p>參與者的測驗結果將予以保密處理，惟建議不要在測驗中提供敏感個人資料。</p>
+                <p>緊急情況：</p>
+                <p>如您有自我傷害或傷害他人的想法，請立即聯絡急救服務（999）、撒瑪利亞防止自殺會熱線（2896 0000）或其他專業危機介入服務。</p>
+                <p>參與本測驗即表示您已閱讀、理解並同意以上免責聲明的所有條款。</p>
+            </div>
+            <label>
+                <input type="checkbox" id="agree"> 我同意以上免責聲明
+            </label>
+            <br><br>
+            <button id="proceed" disabled>開始測驗</button>
+        </div>
+        <div id="questions" class="section">
+            <h2>＃香港職業治療日「選最辛苦的動物」心理測驗</h2>
+            <p>請回答以下問題，根據你的選擇，我們會幫你找到「最辛苦的動物」！每題選擇一個答案，憑第一直覺回答。</p>
+            <div id="stress-form">
+                <div class="question" id="q1">
+                    <div class="question-text">1. 我覺得很難讓自己安靜下來</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <div class="question" id="q2">
+                    <div class="question-text">2. 我對事情往往作出過敏反應</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <div class="question" id="q3">
+                    <div class="question-text">3. 我覺得自己消耗很多精神</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <div class="question" id="q4">
+                    <div class="question-text">4. 我感到忐忑不安</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <div class="question" id="q5">
+                    <div class="question-text">5. 我感到很難放鬆自己</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <div class="question" id="q6">
+                    <div class="question-text">6. 我無法容忍任何阻礙我繼續工作的事情</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <div class="question" id="q7">
+                    <div class="question-text">7. 我發覺自己很容易被觸怒</div>
+                    <button class="option" data-value="0">沒有出現</button>
+                    <button class="option" data-value="1">少少/ 間中</button>
+                    <button class="option" data-value="2">經常</button>
+                    <button class="option" data-value="3">常常 / 不停出現</button>
+                </div>
+                <button type="button" id="submit">提交答案</button>
+            </div>
+        </div>
+        <div id="result" class="section">
+            <h2>你的壓力水平</h2>
+            <div id="result-image-container"></div>
+            <h3 id="stress-level"></h3>
+            <div id="description" class="result-description"></div>
+            <h4 id="suggestion-title"></h4>
+            <ul id="suggestions-list"></ul>
+            <div id="conclusion" class="conclusion"></div>
+            <button onclick="location.reload()">重新測驗</button>
+        </div>
+    </div>
+    <!-- Custom Modal -->
+    <div id="customModal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage"></p>
+            <button onclick="closeModal()">確定</button>
+        </div>
+    </div>
+    <script>
+        // Dark mode support
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+            document.body.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+                document.body.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+                document.body.classList.remove('dark');
+            }
+        });
+
+        // DOM elements
+        const agreeCheckbox = document.getElementById('agree');
+        const proceedButton = document.getElementById('proceed');
+        const cover = document.getElementById('cover');
+        const questions = document.getElementById('questions');
+        const result = document.getElementById('result');
+        const submitButton = document.getElementById('submit');
+        const resultImageContainer = document.getElementById('result-image-container');
+        const stressLevel = document.getElementById('stress-level');
+        const description = document.getElementById('description');
+        const suggestionTitle = document.getElementById('suggestion-title');
+        const suggestionsList = document.getElementById('suggestions-list');
+        const conclusion = document.getElementById('conclusion');
+
+        // Custom modal functions
+        function showModal(message) {
+            const modal = document.getElementById('customModal');
+            const modalMessage = document.getElementById('modalMessage');
+            modalMessage.textContent = message;
+            modal.classList.add('show');
+        }
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('show');
+        }
+
+        // ✅ UPDATED: Five user-provided images (consistent realistic style)
+        const animalImages = {
+            zebra: '<img id="result-image" src="https://i.imgur.com/43dKhAW.jpg" alt="快樂奔跑的斑馬" />',
+            squirrel: '<img id="result-image" src="https://i.imgur.com/SqrddGq.jpg" alt="警覺的松鼠" />',
+            bear: '<img id="result-image" src="https://i.imgur.com/dvRL2dl.jpg" alt="堅韌的熊" />',
+            wolf: '<img id="result-image" src="https://i.imgur.com/ubm1sz0.jpg" alt="掙扎的狼" />',
+            elephant: '<img id="result-image" src="https://i.imgur.com/ugNeCln.jpg" alt="疲憊的大象" />'
+        };
+
+        // Event listeners
+        agreeCheckbox.addEventListener('change', () => {
+            proceedButton.disabled = !agreeCheckbox.checked;
+        });
+
+        proceedButton.addEventListener('click', () => {
+            cover.classList.remove('active');
+            questions.classList.add('active');
+        });
+
+        // Add click event to options
+        document.querySelectorAll('.option').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const siblings = btn.parentElement.querySelectorAll('.option');
+                siblings.forEach(s => s.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        // Submit button handler
+        submitButton.addEventListener('click', () => {
+            let score = 0;
+            let allAnswered = true;
+
+            for (let i = 1; i <= 7; i++) {
+                const q = document.getElementById(`q${i}`);
+                const selected = q.querySelector('.option.active');
+                if (selected) {
+                    score += parseInt(selected.dataset.value);
+                } else {
+                    allAnswered = false;
+                }
+            }
+
+            if (!allAnswered) {
+                showModal('請回答所有問題！');
+                return;
+            }
+
+            let level, animal, descText, suggTitle, suggItems, animalKey;
+
+            if (score <= 7) {
+                level = '正常壓力';
+                animal = '適應環境的斑馬';
+                animalKey = 'zebra';
+                descText = '恭喜！你似乎能夠很好地處理生活中的壓力，就像斑馬一樣，能夠快速預見並回應挑戰，卻不會長期擔憂未來。斑馬在野外面對獅子等威脅時，會立即動員壓力反應，但很快適應並恢復平靜，這種適應力讓它們在高壓環境中生存。作為青少年，如果你能維持這種狀態，說明你的壓力管理技巧已相當不錯。職業治療師可以幫助你進一步強化這種能力，透過日常活動訓練，讓你像斑馬一樣更靈活面對學業與生活變化。';
+                suggTitle = '相對應維持身心良好的方法：';
+                suggItems = [
+                    '維持支持系統：定期與他人連繫，強化社交支援網絡。',
+                    '定期自我評估：每週回顧壓力事件，記錄如何成功應對，以維持積極心態。',
+                    '融入習慣：將能夠幫助處理壓力反應或令情緒保持良好的活動，養成習慣，定時參與。',
+                    '平衡生活角色：留意生活中不同的角色與責任，有技巧地安排活動，取得平衡。'
+                ];
+            } else if (score <= 9) {
+                level = '輕度壓力';
+                animal = '警覺的松鼠';
+                animalKey = 'squirrel';
+                descText = '你的壓力水平處於輕度階段，就像松鼠一樣，總是保持警覺，快速收集資源應對小挑戰，但偶爾會感到輕微焦慮。松鼠在森林中忙碌儲藏堅果，面對季節變化時會有些緊張，但它們的靈活性讓它們能輕鬆適應。作為青少年，這表示你能處理大部分日常壓力，但小事如作業截止或人際互動可能讓你稍感不安。職業治療師建議透過簡單活動調整，提升你的適應力，讓你像松鼠一樣更有效率地管理時間與情緒，預防壓力累積。';
+                suggTitle = '相對應維持身心良好的方法：';
+                suggItems = [
+                    '表達心中情緒：與朋友或於合適的平台傾訴，學習情緒表達技巧，避免內心積壓。',
+                    '定期自我評估：每日花5分鐘記錄3件讓你輕鬆的事，培養感恩習慣，減輕輕微焦慮。',
+                    '融入習慣：每天安排10-15分鐘輕鬆活動，如散步或聽音樂，幫助快速釋放小壓力。',
+                    '平衡生活角色：使用簡單時間表分配學業與休閒時間，避免小任務堆積。'
+                ];
+            } else if (score <= 12) {
+                level = '中度壓力';
+                animal = '堅韌的熊';
+                animalKey = 'bear';
+                descText = '你的壓力水平處於中度階段，就像熊一樣，在尋找食物與庇護時展現強大耐力，但長期壓力可能讓你感到疲憊與易怒。熊在冬季前儲備能量，面對環境挑戰時會暫時退縮休息，然後重振旗鼓。作為青少年，這反映你正努力應對學業、人際與家庭壓力，但可能影響睡眠或專注力。職業治療師可以透過結構化活動訓練，幫助你像熊一樣培養恢復力，學習在壓力高峰後有效充電，恢復身心平衡。';
+                suggTitle = '相對應維持身心良好的方法：';
+                suggItems = [
+                    '維持支持系統：加入校園社團或線上支持群組，每週參與1次分享會，減輕孤立感。',
+                    '定期自我評估：每週末花10分鐘檢視壓力來源，列出2-3個可行解決步驟，追蹤進展。',
+                    '融入習慣：每晚固定進行20分鐘放鬆活動，如深呼吸或瑜伽，改善睡眠品質。',
+                    '平衡生活角色：優先排序任務，使用「重要-緊急」矩陣安排1週計劃，避免過載。'
+                ];
+            } else if (score <= 16) {
+                level = '重度壓力';
+                animal = '掙扎的狼';
+                animalKey = 'wolf';
+                descText = '你的壓力水平處於重度階段，就像狼一樣，在群體狩獵中展現團隊精神，但孤立或持續威脅會讓你感到無力與退縮。狼在惡劣天氣中堅持前行，卻需時機休息以恢復體力。作為青少年，這表示學業、關係或未來憂慮已明顯影響日常生活，如食慾變化或社交減少。建議職業治療師或專業幫助介入，透過個人化方式，幫助你像狼一樣重建支持網絡，重獲力量面對挑戰。';
+                suggTitle = '相對應維持身心良好的方法：';
+                suggItems = [
+                    '維持支持系統：尋求專業幫助，每週與治療師或信任成人會面，建立安全支持圈。',
+                    '定期自我評估：每日記錄情緒日誌，標記壓力高峰時的觸發因素，並註記有效緩解方式。',
+                    '融入習慣：每天練習漸進式肌肉放鬆15-20分鐘，搭配溫和運動如游泳，釋放身體緊張。',
+                    '平衡生活角色：暫時簡化責任清單，聚焦1-2項核心任務，逐步增加以避免燒盡。'
+                ];
+            } else {
+                level = '極重度壓力';
+                animal = '疲憊的大象';
+                animalKey = 'elephant';
+                descText = '你的壓力水平處於極重度階段，就像大象一樣，本能強大卻在重擔中掙扎，持續警戒導致身心耗盡。作為青少年，這顯示壓力已嚴重干擾功能，如持續焦慮、抑鬱的情緒或生活範疇受影響。建議盡快求助，透過職業治療師或專業的介入和調整，幫助你像自在的大象一樣找到喘息的空間，逐步恢復控制與平靜。';
+                suggTitle = '相對應維持身心良好的方法：';
+                suggItems = [
+                    '維持支持系統：尋找治療師或專業幫助，建立緊急支持團隊，每日檢查進展。',
+                    '定期自我評估：使用簡易量表每日評分壓力（1-10分），與專業人士共同分析並調整策略。',
+                    '每日細味身邊：花5分鐘觀察周圍，以五感去感受和細味，讓自己安於當下。',
+                    '平衡生活角色：暫停非必要活動，聚焦基本自理和自我照顧，逐步重建日常。'
+                ];
+            }
+
+            // Update UI
+            stressLevel.textContent = level + ' - 你的動物：' + animal;
+            description.innerHTML = `<p>${descText}</p>`;
+            suggestionTitle.textContent = suggTitle;
+            suggestionsList.innerHTML = suggItems.map(item => `<li>${item}</li>`).join('');
+            conclusion.innerHTML = '這個測驗不僅有趣，還能讓你快速洞悉壓力，並獲得實用減壓方法。歡迎所有青少年參與，一起透過職業治療師重拾快樂與平衡！減壓，就從現在開始～';
+
+            // Show result image - NOW USING YOUR 5 BEAUTIFUL IMAGES! 🎉
+            if (animalImages[animalKey]) {
+                resultImageContainer.innerHTML = animalImages[animalKey];
+            } else {
+                resultImageContainer.innerHTML = `<div style="width:300px;height:300px;background:#4CAF50;border-radius:10px;display:flex;align-items:center;justify-content:center;color:white;font-size:18px;flex-direction:column;">
+                    <div>${animal}</div>
+                    <div style="font-size:12px;margin-top:10px;">壓力動物</div>
+                </div>`;
+            }
+
+            // Switch sections
+            questions.classList.remove('active');
+            result.classList.add('active');
+        });
+    </script>
+</body>
+</html>
